@@ -1,0 +1,31 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card border-0 shadow-lg p-5" style="width: 100%; max-width: 400px; border-radius: var(--radius-lg);">
+        <h2 class="fw-bold mb-4 text-center">Стать партнером</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="small fw-bold text-muted mb-1">{{ field.label }}</label>
+                    {{ field }} {% if field.help_text %}
+                        <div class="text-muted" style="font-size: 0.7rem;">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn-primary-fivenn py-3 mt-3">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Стилизуем поля формы Django под наш дизайн */
+    input {
+        width: 100%;
+        border: none !important;
+        background-color: #F8FAFC !important;
+        padding: 12px 20px !important;
+        border-radius: 12px !important;
+    }
+</style>
+{% endblock %}
