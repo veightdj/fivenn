@@ -1,42 +1,24 @@
+{% extends 'catalog/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Fivenn">
-    <title>Fivenn | Venue Booking</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/main.css' %}">
-    <style>
-        body {
-                margin: 0;
-                overflow-x: hidden; /* prevents horizontal scroll */
-}
-        html {
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-        input, textarea, select, button {
-            -webkit-user-select: text;
-            user-select: text;
-        }
-    </style>
-</head>
-<body>
 
-    <nav class="navbar">
-        <div class="container-fluid px-3 d-flex justify-content-center">
-            <a class="navbar-brand" href="#">Fivenn</a>
-        </div>
-    </nav>
+{% block content %}
+<style>
+    body {
+        margin: 0;
+        overflow-x: hidden; /* prevents horizontal scroll */
+    }
+    html {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    input, textarea, select, button {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+</style>
 
-    <header class="hero">
+<header class="hero">
         <div class="container-fluid px-4">
             <h1>Find Your <em>Perfect</em> Venue</h1>
             <p>Premium event spaces in Riga</p>
@@ -123,7 +105,7 @@
 
     <!-- CENTER - MAIN CONTENT -->
     <main class="venue-grid-wrapper">
-        <main class="venue-grid">
+        <div class="venue-grid">
             <div class="row">
                 {% for res in restaurants %}
                 <div>
@@ -139,7 +121,7 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ res.name }}</h5>
                             <div class="card-info">
-                                <span> 📌{{ res.get_district_display }}</span>
+                                <span> 📌 {{ res.get_district_display }}</span>
                                 <span>📞 {{ res.contact_phone }}</span>
                                 <span>👥 up to 150 people</span>
                             </div>
@@ -158,14 +140,14 @@
                 </div>
                 {% endfor %}
             </div>
-        </main>
+        </div>
     </main>
 
     <!-- RIGHT SIDEBAR - PREMIUM & TRENDING -->
     <aside class="sidebar sidebar-right">
         <div class="sidebar-card premium-card">
             <div style="text-align: center;">
-                <div style="font-size: 2.5rem; margin-bottom: 8px;"></div>
+                <div style="font-size: 2.5rem; margin-bottom: 8px;">⭐</div>
                 <h3 style="font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 8px;">Go Premium</h3>
                 <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 16px; line-height: 1.4;">
                     Unlock exclusive features and priority booking
@@ -180,11 +162,11 @@
         </div>
 
         <div class="sidebar-card" style="margin-top: 16px;">
-            <h3 class="sidebar-title">Trending Now</h3>
+            <h3 class="sidebar-title">🔥 Trending Now</h3>
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 {% if restaurants.0 %}
                 <a href="{% url 'restaurant_detail' restaurants.0.id %}" class="trending-item">
-                    <div style="font-size: 1.8rem; margin-bottom: 6px;"></div>
+                    <div style="font-size: 1.8rem; margin-bottom: 6px;">🏆</div>
                     <div style="font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">{{ restaurants.0.name }}</div>
                     <div style="color: var(--text-secondary); font-size: 0.8rem;">{{ restaurants.0.get_district_display }}</div>
                 </a>
@@ -192,7 +174,7 @@
 
                 {% if restaurants.1 %}
                 <a href="{% url 'restaurant_detail' restaurants.1.id %}" class="trending-item">
-                    <div style="font-size: 1.8rem; margin-bottom: 6px;"></div>
+                    <div style="font-size: 1.8rem; margin-bottom: 6px;">⭐</div>
                     <div style="font-weight: 700; color: var(--text-dark); font-size: 0.9rem;">{{ restaurants.1.name }}</div>
                     <div style="color: var(--text-secondary); font-size: 0.8rem;">{{ restaurants.1.get_district_display }}</div>
                 </a>
@@ -226,20 +208,19 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-    var map = L.map('map').setView([56.9496, 24.1052], 12); // Центр Риги
+    var map = L.map('map').setView([56.9496, 24.1052], 12);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap'
     }).addTo(map);
 
-    // Пример добавления точки (позже сделаем динамически из Django)
     L.marker([56.946, 24.116]).addTo(map)
         .bindPopup('<b>MORESTBAR</b><br>Зал на 150 человек')
         .openPopup();
 </script>
+
 <footer>
     <p>© 2026 Fivenn.eu</p>
 </footer>
 
-</body>
-</html>
+{% endblock %}
